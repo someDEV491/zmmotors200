@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZM Motors | Boutique Automotiva Alphaville</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: #070709;
+        color: #fafafa;
+        overflow-x: hidden;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(10, 10, 13, 0.9);
+        backdrop-filter: blur(12px);
+        padding: 18px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: 5px;
+        color: #fff;
+      }
+      .logo span {
+        color: #d4af37;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+      .nav-links a {
+        color: #d4d4d8;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: 0.2s;
+      }
+      .nav-links a:hover {
+        color: #d4af37;
+      }
+
+      .hero {
+        position: relative;
+        padding: 95px 6% 80px;
+        text-align: center;
+        background: radial-gradient(circle at top, #1f1f26 0%, #070709 78%);
+        border-bottom: 1px solid #18181b;
+      }
+      .hero-tag {
+        display: inline-block;
+        background: rgba(212, 175, 55, 0.12);
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        color: #d4af37;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-size: 46px;
+        margin-bottom: 16px;
+        font-weight: 300;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+      .hero h1 strong {
+        font-weight: 700;
+        color: #fff;
+      }
+      .hero p {
+        color: #a1a1aa;
+        max-width: 620px;
+        margin: 0 auto 40px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .filtros {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 960px;
+        margin: 0 auto;
+        background: rgba(18, 18, 22, 0.9);
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #27272a;
+      }
+      .filtros input,
+      .filtros select {
+        padding: 13px 16px;
+        border-radius: 6px;
+        border: 1px solid #27272a;
+        background: #0c0c0f;
+        color: #fff;
+        font-size: 14px;
+        flex: 1;
+        min-width: 200px;
+      }
+      .filtros input:focus,
+      .filtros select:focus {
+        outline: none;
+        border-color: #d4af37;
+      }
+
+      .selos-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        max-width: 1240px;
+        margin: -28px auto 40px;
+        padding: 0 24px;
+        position: relative;
+        z-index: 10;
+      }
+      .selo-card {
+        background: #121216;
+        border: 1px solid #222228;
+        padding: 18px 22px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
+      .selo-card strong {
+        display: block;
+        color: #d4af37;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .selo-card span {
+        color: #a1a1aa;
+        font-size: 12px;
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 40px auto;
+        padding: 0 24px;
+      }
+      .header-vitrine {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .section-title {
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: #e4e4e7;
+        text-transform: uppercase;
+        border-left: 3px solid #d4af37;
+        padding-left: 12px;
+        font-weight: 700;
+      }
+      .contador-estoque {
+        font-size: 13px;
+        color: #a1a1aa;
+      }
+      .grid-carros {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: #111114;
+        border: 1px solid #222226;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .card:hover {
+        transform: translateY(-7px);
+        border-color: #d4af37;
+        box-shadow: 0 15px 35px rgba(212, 175, 55, 0.12);
+      }
+      .card-img-wrap {
+        position: relative;
+        height: 240px;
+        background: #18181b;
+        overflow: hidden;
+      }
+      .card-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .card:hover .card-img-wrap img {
+        transform: scale(1.05);
+      }
+      .badge-blindado {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: linear-gradient(135deg, #d4af37, #f3d06b);
+        color: #000;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 5px 11px;
+        border-radius: 4px;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+      .badge-cor {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(4px);
+        color: #e4e4e7;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-body {
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .marca {
+        color: #d4af37;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+      }
+      .modelo {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 4px 0 14px;
+        color: #fff;
+      }
+      .specs-mini {
+        display: flex;
+        justify-content: space-between;
+        color: #a1a1aa;
+        font-size: 13px;
+        border-top: 1px solid #1f1f24;
+        border-bottom: 1px solid #1f1f24;
+        padding: 11px 0;
+        margin-bottom: 16px;
+      }
+      .preco {
+        font-size: 25px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .parcela-mini {
+        font-size: 12px;
+        color: #a1a1aa;
+        margin: 4px 0 18px;
+      }
+      .parcela-mini strong {
+        color: #d4af37;
+      }
+
+      .card-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .btn-detalhes {
+        background: transparent;
+        border: 1px solid #3f3f46;
+        color: #fff;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-detalhes:hover {
+        border-color: #d4af37;
+        color: #d4af37;
+      }
+      .btn-whatsapp {
+        text-align: center;
+        background: linear-gradient(135deg, #d4af37, #c59b27);
+        color: #000;
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+      .btn-whatsapp:hover {
+        filter: brightness(1.1);
+      }
+
+      .troca-banner {
+        background: linear-gradient(135deg, #141418 0%, #0d0d10 100%);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 14px;
+        padding: 42px;
+        margin-top: 75px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 25px;
+      }
+      .troca-banner h2 {
+        font-size: 26px;
+        font-weight: 400;
+        margin-bottom: 8px;
+      }
+      .troca-banner p {
+        color: #a1a1aa;
+        font-size: 14px;
+        max-width: 560px;
+      }
+
+      .modal-bg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .modal-box {
+        background: #121216;
+        border: 1px solid #3f3f46;
+        border-radius: 14px;
+        max-width: 720px;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.8);
+        color: #fff;
+        border: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 10;
+      }
+      .modal-img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+      .modal-content {
+        padding: 26px;
+      }
+      .ficha-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 16px 0;
+        background: #09090b;
+        padding: 14px;
+        border-radius: 8px;
+        border: 1px solid #1f1f24;
+      }
+      .ficha-item span {
+        display: block;
+        font-size: 10px;
+        color: #a1a1aa;
+        text-transform: uppercase;
+      }
+      .ficha-item strong {
+        font-size: 14px;
+        color: #fff;
+      }
+      .simulador-box {
+        background: #09090b;
+        border: 1px solid #27272a;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+      }
+      .simulador-box h4 {
+        color: #d4af37;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+      .sim-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sim-controls input,
+      .sim-controls select {
+        padding: 9px 12px;
+        background: #141418;
+        border: 1px solid #3f3f46;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sim-resultado {
+        margin-top: 12px;
+        font-size: 15px;
+        color: #e4e4e7;
+      }
+
+      .admin-box {
+        display: none;
+        background: #121216;
+        border: 1px solid #d4af37;
+        padding: 28px;
+        border-radius: 12px;
+        margin-top: 40px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+        margin-top: 15px;
+      }
+      .form-grid input {
+        padding: 11px;
+        background: #09090b;
+        border: 1px solid #3f3f46;
+        color: #fff;
+        border-radius: 6px;
+      }
+      .btn-cadastrar {
+        background: #22c55e;
+        color: #000;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      .whats-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #25d366;
+        color: #000;
+        font-weight: 800;
+        font-size: 13px;
+        text-decoration: none;
+        padding: 14px 20px;
+        border-radius: 50px;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+      }
+      .whats-float:hover {
+        transform: scale(1.05);
+      }
+
+      footer {
+        border-top: 1px solid #18181b;
+        padding: 40px 6%;
+        margin-top: 80px;
+        color: #71717a;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .btn-admin-link {
+        background: none;
+        border: none;
+        color: #52525b;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">ZM <span>MOTORS</span></div>
+      <nav class="nav-links">
+        <a href="#estoque">Estoque</a>
+        <a href="#venda">Venda seu Carro</a>
+        <a href="#estoque" style="color: #d4af37">Alphaville • SP</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">Showroom Exclusivo • Barueri / Alphaville</div>
+      <h1>A <strong>EXCELÊNCIA</strong> EM MOVIMENTO</h1>
+      <p>
+        Curadoria rigorosa de superesportivos, veículos de luxo e blindados com
+        laudo cautelar aprovado e entrega em todo o Brasil.
+      </p>
+      <div class="filtros">
+        <input
+          type="text"
+          id="buscaTexto"
+          placeholder="Buscar por marca ou modelo..."
+        />
+        <select id="filtroBlindado">
+          <option value="todos">Blindagem: Todos</option>
+          <option value="sim">Apenas Blindados 🛡️</option>
+          <option value="nao">Sem Blindagem</option>
+        </select>
+        <select id="ordenarPreco">
+          <option value="recentes">Ordenar: Mais Recentes</option>
+          <option value="maior">Maior Preço</option>
+          <option value="menor">Menor Preço</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="selos-bar">
+      <div class="selo-card">
+        <strong>Procedência 100%</strong>
+        <span>Perícia cautelar aprovada</span>
+      </div>
+      <div class="selo-card">
+        <strong>Especialistas em Blindados</strong>
+        <span>Nível III-A certificados</span>
+      </div>
+      <div class="selo-card">
+        <strong>Entrega Nacional</strong>
+        <span>Transporte segurado porta a porta</span>
+      </div>
+    </div>
+
+    <div class="container" id="estoque">
+      <div class="header-vitrine">
+        <div class="section-title">Acervo Disponível</div>
+        <div class="contador-estoque" id="contadorEstoque">
+          Carregando acervo...
+        </div>
+      </div>
+      <div id="vitrine" class="grid-carros"></div>
+
+      <div class="troca-banner" id="venda">
+        <div>
+          <h2>Quer vender ou trocar seu veículo?</h2>
+          <p>
+            Avaliação justa, sigilosa e pagamento à vista imediato para veículos
+            premium e blindados em todo o Brasil.
+          </p>
+        </div>
+        <a
+          class="btn-whatsapp"
+          style="padding: 15px 28px"
+          href="https://wa.me."
+          target="_blank"
+        >
+          Solicitar Avaliação VIP
+        </a>
+      </div>
+
+      <div class="admin-box" id="painelAdmin">
+        <h3 style="color: #d4af37">Gerenciar Estoque (Modo Lojista)</h3>
+        <div class="form-grid">
+          <input type="text" id="cadMarca" placeholder="Marca (ex: FERRARI)" />
+          <input
+            type="text"
+            id="cadModelo"
+            placeholder="Modelo (ex: 458 Itália)"
+          />
+          <input type="text" id="cadAno" placeholder="Ano (ex: 2024/2024)" />
+          <input type="number" id="cadPreco" placeholder="Preço (só números)" />
+          <input type="text" id="cadKm" placeholder="KM (ex: 4.000 km)" />
+          <input
+            type="text"
+            id="cadPotencia"
+            placeholder="Potência (ex: 570 cv)"
+          />
+          <input
+            type="text"
+            id="cadAceleracao"
+            placeholder="0 a 100 (ex: 3,4s)"
+          />
+          <input type="text" id="cadCor" placeholder="Cor (ex: Rosso Corsa)" />
+        </div>
+        <div style="margin-top: 14px">
+          <label
+            style="
+              font-size: 13px;
+              color: #d4af37;
+              display: block;
+              margin-bottom: 6px;
+            "
+            >Foto do Veículo (Direto do PC/Celular):</label
+          >
+          <input
+            type="file"
+            id="cadFotoArquivo"
+            accept="image/*"
+            style="color: #a1a1aa"
+          />
+        </div>
+        <label style="display: block; margin-top: 14px; font-size: 14px">
+          <input type="checkbox" id="cadBlindado" /> Veículo Blindado
+        </label>
+        <button id="btnAdicionar" class="btn-cadastrar">
+          Publicar no Estoque
+        </button>
+        <span
+          id="statusAdmin"
+          style="margin-left: 15px; font-size: 14px"
+        ></span>
+      </div>
+    </div>
+
+    <div class="modal-bg" id="modalDetalhes">
+      <div class="modal-box">
+        <button class="modal-close" id="fecharModal">✕</button>
+        <img id="modalImg" class="modal-img" src="" alt="" />
+        <div class="modal-content">
+          <div id="modalMarca" class="marca"></div>
+          <h2 id="modalModelo" style="font-size: 26px; margin: 4px 0"></h2>
+          <div
+            id="modalPreco"
+            class="preco"
+            style="color: #d4af37; margin-top: 8px"
+          ></div>
+          <div class="ficha-grid" id="modalFicha"></div>
+          <div class="simulador-box">
+            <h4>Simulador de Financiamento VIP</h4>
+            <div class="sim-controls">
+              <label style="font-size: 12px; color: #a1a1aa"
+                >Entrada (R$):</label
+              >
+              <input type="number" id="simEntrada" />
+              <select id="simParcelas">
+                <option value="24">24x</option>
+                <option value="36">36x</option>
+                <option value="48" selected>48x</option>
+                <option value="60">60x</option>
+              </select>
+            </div>
+            <div class="sim-resultado" id="simResultado"></div>
+          </div>
+          <a
+            id="modalWhats"
+            class="btn-whatsapp"
+            style="display: block; padding: 15px"
+            href="#"
+            target="_blank"
+          >
+            Agendar Visita / Enviar Simulação no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <a class="whats-float" href="https://wa.me." target="_blank">
+      💬 Atendimento VIP
+    </a>
+
+    <footer>
+      <div>© 2026 ZM Motors • Av. Cauaxi, 293 - Alphaville, Barueri - SP</div>
+      <button class="btn-admin-link" id="btnAbrirAdmin">Área do Lojista</button>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+    <div class="admin-box" id="painelAdmin" style="display: block">
+      <h3 style="color: #d4af37">Gerenciar Estoque (Adicionar Veículos)</h3>
+      <div class="form-grid">
+        <input type="text" id="cadMarca" placeholder="Marca (ex: FERRARI)" />
+        <input
+          type="text"
+          id="cadModelo"
+          placeholder="Modelo (ex: 458 Itália)"
+        />
+        <input type="text" id="cadAno" placeholder="Ano (ex: 2024/2024)" />
+        <input type="number" id="cadPreco" placeholder="Preço (só números)" />
+        <input type="text" id="cadKm" placeholder="KM (ex: 4.000 km)" />
+        <input
+          type="text"
+          id="cadPotencia"
+          placeholder="Potência (ex: 570 cv)"
+        />
+        <input
+          type="text"
+          id="cadAceleracao"
+          placeholder="0 a 100 (ex: 3,4s)"
+        />
+        <input type="text" id="cadCor" placeholder="Cor (ex: Rosso Corsa)" />
+      </div>
+      <div style="margin-top: 14px">
+        <label
+          style="
+            font-size: 13px;
+            color: #d4af37;
+            display: block;
+            margin-bottom: 6px;
+          "
+          >Foto do Veículo (Direto do PC/Celular):</label
+        >
+        <input
+          type="file"
+          id="cadFotoArquivo"
+          accept="image/*"
+          style="color: #a1a1aa"
+        />
+      </div>
+      <label style="display: block; margin-top: 14px; font-size: 14px">
+        <input type="checkbox" id="cadBlindado" /> Veículo Blindado
+      </label>
+      <button id="btnAdicionar" class="btn-cadastrar">
+        Publicar no Estoque
+      </button>
+      <span id="statusAdmin" style="margin-left: 15px; font-size: 14px"></span>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
